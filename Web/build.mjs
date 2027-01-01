@@ -4,7 +4,7 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/clang', { recursive: true });
 // Workers + engine bundled as ES modules.
 await build({
-  entryPoints: { 'compile.worker': 'src/compile.worker.js', 'run.worker': 'src/run.worker.js', 'engine': 'src/engine.js', 'app': 'src/app.js', 'engine-host': 'src/engine-host.js', 'reader': 'src/reader.js' }
+  entryPoints: { 'compile.worker': 'src/compile.worker.js', 'run.worker': 'src/run.worker.js', 'engine': 'src/engine.js', 'app': 'src/app.js', 'engine-host': 'src/engine-host.js', 'reader': 'src/reader.js', 'shell': 'src/shell.js' }
     ,
   bundle: true, format: 'esm', outdir: 'dist', platform: 'browser', target: 'safari15',
   external: ['./clang/bundle.js'], minify: false, logLevel: 'info',
@@ -16,3 +16,5 @@ mkdirSync('dist/katex/fonts', { recursive: true });
 cpSync('node_modules/katex/dist/katex.min.css', 'dist/katex/katex.min.css');
 for (const f of readdirSync('node_modules/katex/dist/fonts')) if (f.endsWith('.woff2')) cpSync('node_modules/katex/dist/fonts/' + f, 'dist/katex/fonts/' + f);
 if (existsSync('static')) cpSync('static', 'dist', { recursive: true });
+// scripts that run on codeforces.com pages (shared with the iOS app)
+if (existsSync('../CFPhone/Scripts')) cpSync('../CFPhone/Scripts', 'dist/scripts', { recursive: true });

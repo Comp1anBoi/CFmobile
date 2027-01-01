@@ -1,4 +1,4 @@
-name: Build iOS app (unsigned IPA)
+name: Build apps (iPhone IPA + Android APK)
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   contents: write   # needed to publish the release
 
 jobs:
-  build:
+  ios:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -51,23 +51,104 @@ jobs:
           name: CFMobile-ipa
           path: CFMobile.ipa
 
-      # A public, always-current download: https://github.com/<owner>/<repo>/releases/latest/download/CFMobile.ipa
-      - name: Publish release
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          SHORT=$(echo "$GITHUB_SHA" | cut -c1-7)
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest CFMobile.ipa \
-            --title "CF Mobile — latest build" \
-            --target "$GITHUB_SHA" \
-            --notes "Unsigned iOS app, built from commit $SHORT on $(date -u +'%Y-%m-%d %H:%M UTC').
-
-          **How to install:** see the [README](https://github.com/$GITHUB_REPOSITORY#install-on-your-iphone). The file is unsigned on purpose: Sideloadly or AltStore signs it with your own free Apple ID."
-
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: build-log
+          name: build-log-ios
           path: build.log
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build web part (editor, compiler, Android shell)
+        working-directory: Web
+        run: |
+          npm install
+          node build.mjs
+          rm -rf ../android/app/src/main/assets/web
+          mkdir -p ../android/app/src/main/assets
+          cp -R dist ../android/app/src/main/assets/web
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      # Optional: a permanent signing key from repository secrets, so new APKs install over old ones.
+      # Without the secrets the APK is signed with a temporary debug key (fine to try, but it can't be updated in place).
+      - name: Prepare signing key
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "CF_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "Using the permanent release key."
+          else
+            echo "No signing secrets found: using a temporary debug key."
+          fi
+
+      - name: Build APK
+        working-directory: android
+        env:
+          CF_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          CF_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          CF_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          CF_VERSION_CODE: ${{ github.run_number }}
+          CF_VERSION_NAME: 0.${{ github.run_number }}
+        run: gradle --no-daemon --stacktrace :app:assembleRelease
+
+      - name: Collect APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk CFMobile.apk
+          ls -lh CFMobile.apk
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | tail -n 1)
+          "$APKSIGNER" verify --print-certs CFMobile.apk | head -n 3
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CFMobile-apk
+          path: CFMobile.apk
+
+  release:
+    needs: [ios, android]
+    # publish whatever was built successfully (one platform failing must not block the other)
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.ios.result == 'success' || needs.android.result == 'success') }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: CFMobile-*
+          path: files
+          merge-multiple: true
+
+      # Public, always-current downloads:
+      #   https://github.com/<owner>/<repo>/releases/latest/download/CFMobile.apk   (Android)
+      #   https://github.com/<owner>/<repo>/releases/latest/download/CFMobile.ipa   (iPhone)
+      - name: Publish release
+        run: |
+          ls -lh files
+          SHORT=$(echo "$GITHUB_SHA" | cut -c1-7)
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest files/* \
+            --title "CF Mobile — latest build" \
+            --target "$GITHUB_SHA" \
+            --notes "Built from commit $SHORT on $(date -u +'%Y-%m-%d %H:%M UTC').
+
+          **Android:** download \`CFMobile.apk\`, open it, and allow installing from this source when asked. Install a newer APK over the old one to update.
+          **iPhone:** download \`CFMobile.ipa\` and sideload it with Sideloadly or AltStore (the file is unsigned on purpose: it gets signed with your own free Apple ID).
+
+          Step-by-step instructions: https://github.com/$GITHUB_REPOSITORY"

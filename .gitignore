@@ -6,3 +6,12 @@ build/
 *.ipa
 spike/
 .DS_Store
+
+# Android build output and signing keys (never commit these)
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/web/
+android/local.properties
+*.jks
+*.keystore

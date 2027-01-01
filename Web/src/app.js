@@ -8,8 +8,11 @@ import { tags as t } from '@lezer/highlight';
 import { applyTheme, DEFAULT_THEME, THEMES } from './themes.js';
 
 // ---------- bridge to Swift (falls back to console in a normal browser) ----------
+// iOS: the Swift side. Android / browser: the parent page (shell.html) when this page is inside an iframe.
 const post = (msg) => {
-  try { window.webkit.messageHandlers.bridge.postMessage(msg); } catch { console.log('[bridge]', JSON.stringify(msg).slice(0, 200)); }
+  try { window.webkit.messageHandlers.bridge.postMessage(msg); return; } catch { /* not in the iOS app */ }
+  if (window.parent && window.parent !== window) { window.parent.postMessage({ cfmobile: true, ...msg }, '*'); return; }
+  console.log('[bridge]', JSON.stringify(msg).slice(0, 200));
 };
 
 // ---------- diagnostics decorations ----------
@@ -187,7 +190,8 @@ const PAGES = {
   ] },
 };
 let keyPage = 'home';
-let keyboardH = 0;
+let keyboardH = 0;          // px the keyboard covers (iOS: reported by Swift)
+let kbVisible = false;      // whether the keyboard is up at all (Android: the page itself shrinks instead)
 // While a bar key is pressed (and briefly after), the editor must keep focus, otherwise iOS closes the keyboard.
 let barActive = false, barTimer = 0;
 function barPress(on) {
@@ -293,7 +297,7 @@ function bindPress(btn, fn) {
 
 function applyKeyLayout() {
   const row = document.getElementById('keys'), ed = document.getElementById('editor');
-  const showing = keyboardH > 40;
+  const showing = kbVisible;
   row.style.bottom = keyboardH + 'px';
   row.classList.toggle('up', showing);
   ed.style.bottom = showing ? (keyboardH + row.offsetHeight) + 'px' : '0px';
@@ -303,7 +307,7 @@ function renderKeys() {
   const row = document.getElementById('keys');
   closePopup();
   row.innerHTML = '';
-  row.className = (keyboardH > 40 ? 'up ' : '') + (keyPage === 'home' ? 'home' : 'page');
+  row.className = (kbVisible ? 'up ' : '') + (keyPage === 'home' ? 'home' : 'page');
   const add = (label, cls, fn) => { const b = document.createElement('button'); b.textContent = label; if (cls) b.className = cls; bindPress(b, fn); row.append(b); return b; };
 
   if (keyPage === 'home') {
@@ -353,8 +357,15 @@ window.cf = {
   setFontSize(px) { document.documentElement.style.setProperty('--fs', px + 'px'); },
   themes: () => Object.keys(THEMES),
   // Swift reports how many px of the web view the keyboard covers.
+  // Android: the WebView shrinks when the keyboard opens, so the page only needs to know whether it is up.
+  setKeyboardVisible(v) {
+    keyboardH = 0; kbVisible = !!v;
+    if (!v) keyPage = 'home';
+    renderKeys();
+    if (v && view) view.dispatch({ effects: EditorView.scrollIntoView(view.state.selection.main.head, { y: 'nearest', yMargin: 24 }) });
+  },
   setKeyboard(h) {
-    keyboardH = h;
+    keyboardH = h; kbVisible = h > 40;
     if (h <= 40) keyPage = 'home';
     renderKeys();
     if (h > 40 && view) view.dispatch({ effects: EditorView.scrollIntoView(view.state.selection.main.head, { y: 'nearest', yMargin: 24 }) });

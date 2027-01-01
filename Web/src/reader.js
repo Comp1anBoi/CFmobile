@@ -2,7 +2,10 @@ import katex from 'katex';
 import renderMathInElement from 'katex/contrib/auto-render';
 import { applyTheme, DEFAULT_THEME } from './themes.js';
 
-const post = (m) => { try { window.webkit.messageHandlers.bridge.postMessage(m); } catch { /* browser */ } };
+const post = (m) => {
+  try { window.webkit.messageHandlers.bridge.postMessage(m); return; } catch { /* not in the iOS app */ }
+  if (window.parent && window.parent !== window) window.parent.postMessage({ cfmobile: true, ...m }, '*');
+};
 const $ = (id) => document.getElementById(id);
 
 // Statement HTML comes from codeforces.com; strip anything executable before inserting it.

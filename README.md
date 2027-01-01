@@ -4,14 +4,15 @@
 
 # CF Mobile
 
-**Solve Codeforces problems entirely on your iPhone.**
+**Solve Codeforces problems entirely on your phone — iPhone or Android.**
 Read the statement, write C++ in a real editor, test it, and submit — no laptop, no browser tabs, no paid account.
 
-[![Download IPA](https://img.shields.io/badge/Download-CFMobile.ipa-0a84ff?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest/download/CFMobile.ipa)
+[![Download APK for Android](https://img.shields.io/badge/Android-Download%20CFMobile.apk-3ddc84?style=for-the-badge&logo=android&logoColor=white)](../../releases/latest/download/CFMobile.apk)
+[![Download IPA for iPhone](https://img.shields.io/badge/iPhone-Download%20CFMobile.ipa-0a84ff?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest/download/CFMobile.ipa)
 
 [![GitHub stars](https://img.shields.io/github/stars/Aerialsamurai/cfmobile?style=for-the-badge&logo=github&label=Star)](https://github.com/Aerialsamurai/cfmobile)
 
-[Install guide](#install-on-your-iphone) · [Features](#what-it-does) · [FAQ](#faq)
+[Install on Android](#install-on-android) · [Install on iPhone](#install-on-your-iphone) · [Features](#what-it-does) · [FAQ](#faq)
 
 </div>
 
@@ -53,6 +54,21 @@ Read the statement, write C++ in a real editor, test it, and submit — no lapto
 | 📝 **Your template** | Import a `.cpp`/`.txt` file or edit it in the app; it opens with every new problem. |
 
 > **Not affiliated with Codeforces.** This is an unofficial, community project.
+
+---
+
+## Install on Android
+
+Android installs apps from a file directly, with no extra tools and no account.
+
+1. **[⬇️ Download CFMobile.apk](../../releases/latest/download/CFMobile.apk)** (about 30 MB) — direct link to share: `https://github.com/Aerialsamurai/cfmobile/releases/latest/download/CFMobile.apk`
+2. Open the downloaded file. If Android asks, allow your browser (or Files) to **install unknown apps**, then tap **Install**.
+3. If *Play Protect* says it doesn't recognise the app, tap **More details → Install anyway**. That warning appears for every app that isn't from the Play Store.
+4. Open **CF Mobile**, and in **Profile → ⚙︎** set your Codeforces handle.
+
+**Updating:** download the new APK and install it over the old one; your saved problems and settings are kept. If Android says the app can't be installed over the old one, uninstall the old version first. Needs **Android 7.0 or newer**.
+
+**What's on Android today:** the editor with the shortcut bar, the problem reader, on-device C++ compiling, tests (split sample cases, custom tests), problem import, submitting through your own browser, live verdicts and failed-test details, contests with reminders and the Registered badge, and your profile with streaks, heatmap and statistics. The iPhone version also has the problemset browser, standings, friends, virtual contests and live-contest mode, which are coming to Android.
 
 ---
 
@@ -109,6 +125,9 @@ To avoid doing this by hand, use **[AltStore](https://altstore.io)** instead of 
 
 ## FAQ
 
+**Android: why does it say "unknown app" / Play Protect warning?**
+The app isn't published on the Play Store, so Android treats it like any app you install from a file. The code is open source here, and the APK is built by GitHub from this repository.
+
 **Does it need internet?**
 Only for Codeforces features (importing, submitting, contests, submissions). Editing, compiling and running tests work offline.
 
@@ -137,15 +156,20 @@ Publishing needs a paid developer account, and an app that automates a third-par
 You don't need a Mac. GitHub builds the app on its own macOS machines.
 
 1. **Fork** this repository.
-2. In your fork, open **Actions**, enable workflows, and run **Build iOS app (unsigned IPA)** (or push any commit).
-3. When it finishes, your fork's **Releases** page has the IPA.
+2. In your fork, open **Actions**, enable workflows, and run **Build apps (iPhone IPA + Android APK)** (or push any commit).
+3. When it finishes, your fork's **Releases** page has both the `.apk` and the `.ipa`.
 
-Locally (Mac with Xcode): `cd Web && npm install && node build.mjs && cp -R dist ../CFPhone/web`, then `brew install xcodegen && xcodegen generate` and open `CFPhone.xcodeproj`.
+*Android signing (optional):* without setup the APK is signed with a temporary key, which is fine to try but can't be updated in place. To get updatable builds, add four repository secrets: `ANDROID_KEYSTORE_BASE64` (your `.jks` file, base64-encoded), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
+
+Android locally: `cd Web && npm install && node build.mjs`, copy `Web/dist` to `android/app/src/main/assets/web`, then `gradle :app:assembleRelease` in `android/` (JDK 17 + Android SDK).
+
+iPhone locally (Mac with Xcode): `cd Web && npm install && node build.mjs && cp -R dist ../CFPhone/web`, then `brew install xcodegen && xcodegen generate` and open `CFPhone.xcodeproj`.
 
 ### How it's put together
 
-- `CFPhone/` — SwiftUI app (tabs, Codeforces API, login/submit flows, notifications, a tiny loopback web server).
-- `Web/` — the editor (CodeMirror 6), the problem reader (KaTeX), and the compiler glue. Runs inside web views.
+- `CFPhone/` — the SwiftUI iPhone app (tabs, Codeforces API, login/submit flows, notifications, a tiny loopback web server).
+- `android/` — the Android app: a small Kotlin shell (WebView, Codeforces bridge, reminders) around the same web pages. Its tabs live in `Web/src/shell/`.
+- `Web/` — the editor (CodeMirror 6), the problem reader (KaTeX), the compiler glue and the Android tab shell. Runs inside web views on both phones.
 - Clang/LLD for WebAssembly comes from the [`@yowasp/clang`](https://github.com/YoWASP/clang) package.
 - Runtime overflow/bounds checks are small custom handlers (`Web/src/ubhandlers.js`) since the WASI sysroot has no sanitizer runtime.
 - `Web/src/diagnostics.js` turns compiler output into the short messages.

@@ -45,4 +45,5 @@ window.cfEngine = {
     return { verdict, stdout: r.stdout.slice(0, 20000), ms: r.ms, fault: fault || null };
   },
 };
-window.webkit?.messageHandlers?.bridge?.postMessage({ t: 'engineReady' });
+if (window.webkit?.messageHandlers?.bridge) window.webkit.messageHandlers.bridge.postMessage({ t: 'engineReady' });
+else if (window.parent && window.parent !== window) window.parent.postMessage({ cfmobile: true, t: 'engineReady' }, '*');
