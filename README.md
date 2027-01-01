@@ -10,7 +10,7 @@ Read the statement, write C++ in a real editor, test it, and submit — no lapto
 [![Download APK for Android](https://img.shields.io/badge/Android-Download%20CFMobile.apk-3ddc84?style=for-the-badge&logo=android&logoColor=white)](../../releases/latest/download/CFMobile.apk)
 [![Download IPA for iPhone](https://img.shields.io/badge/iPhone-Download%20CFMobile.ipa-0a84ff?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest/download/CFMobile.ipa)
 
-[![GitHub stars](https://img.shields.io/github/stars/Aerialsamurai/cfmobile?style=for-the-badge&logo=github&label=Star)](https://github.com/Aerialsamurai/cfmobile)
+[![GitHub stars](https://img.shields.io/github/stars/Comp1anBoi/CFmobile?style=for-the-badge&logo=github&label=Star)](https://github.com/Comp1anBoi/CFmobile)
 
 [Install on Android](#install-on-android) · [Install on iPhone](#install-on-your-iphone) · [Features](#what-it-does) · [FAQ](#faq)
 
@@ -61,7 +61,7 @@ Read the statement, write C++ in a real editor, test it, and submit — no lapto
 
 Android installs apps from a file directly, with no extra tools and no account.
 
-1. **[⬇️ Download CFMobile.apk](../../releases/latest/download/CFMobile.apk)** (about 30 MB) — direct link to share: `https://github.com/Aerialsamurai/cfmobile/releases/latest/download/CFMobile.apk`
+1. **[⬇️ Download CFMobile.apk](../../releases/latest/download/CFMobile.apk)** (about 30 MB) — direct link to share: `https://github.com/Comp1anBoi/CFmobile/releases/latest/download/CFMobile.apk`
 2. Open the downloaded file. If Android asks, allow your browser (or Files) to **install unknown apps**, then tap **Install**.
 3. If *Play Protect* says it doesn't recognise the app, tap **More details → Install anyway**. That warning appears for every app that isn't from the Play Store.
 4. Open **CF Mobile**, and in **Profile → ⚙︎** set your Codeforces handle.
@@ -80,7 +80,7 @@ The app isn't on the App Store. You install the `.ipa` file yourself using a fre
 
 **[⬇️ Download CFMobile.ipa](../../releases/latest/download/CFMobile.ipa)** (about 27 MB)
 
-Direct link to share: `https://github.com/Aerialsamurai/cfmobile/releases/latest/download/CFMobile.ipa`
+Direct link to share: `https://github.com/Comp1anBoi/CFmobile/releases/latest/download/CFMobile.ipa`
 
 It's rebuilt automatically from the source in this repository; the release page shows which commit it came from.
 
@@ -180,8 +180,8 @@ Contributions are welcome — especially fixes for Codeforces page changes, new 
 
 CF Mobile is free and open source. If it helps you:
 
-- ⭐ **[Star the repo](https://github.com/Aerialsamurai/cfmobile)** — the easiest way to help others find it.
-- 📣 Share it with a friend or your CP club: `https://github.com/Aerialsamurai/cfmobile/releases/latest/download/CFMobile.ipa`
+- ⭐ **[Star the repo](https://github.com/Comp1anBoi/CFmobile)** — the easiest way to help others find it.
+- 📣 Share it with a friend or your CP club: `https://github.com/Comp1anBoi/CFmobile/releases/latest/download/CFMobile.ipa`
 - 🐛 [Report a bug or suggest a feature](../../issues).
 
 ---

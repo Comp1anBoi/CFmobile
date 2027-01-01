@@ -4,7 +4,7 @@ import { native } from './native.js';
 import { WHOAMI } from './cfapi.js';
 import { THEMES } from '../themes.js';
 
-const REPO = 'https://github.com/Aerialsamurai/cfmobile';
+const REPO = 'https://github.com/Comp1anBoi/CFmobile';
 export const APK_URL = REPO + '/releases/latest/download/CFMobile.apk';
 const changed = (k) => { saveSettings(); document.dispatchEvent(new CustomEvent('cf:settings', { detail: k })); };
 
