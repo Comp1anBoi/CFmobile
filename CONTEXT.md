@@ -24,7 +24,7 @@ Last updated: 2027-01-02. Secrets are **not** stored here (see "Signing & secret
 ### Signing & secrets (Android)
 Android only installs an update over an installed app if both are signed with the **same key**. The workflow signs the release APK with a permanent key when these four **repository secrets** exist (Settings → Secrets and variables → Actions):
 `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (= `cfmobile`), `ANDROID_KEY_PASSWORD`.
-Without them it falls back to a temporary debug key (fine to try, cannot be updated in place). The owner added the secrets on 2027-01-02.
+Without them it falls back to a temporary debug key (fine to try, cannot be updated in place). The owner added the secrets on 2027-01-02 and the next build was verified to be signed with the permanent key. Its certificate SHA-256 fingerprint (public, safe to keep) is `4D:DA:C8:05:08:AA:5E:5E:8A:22:73:22:2D:5B:91:49:A3:4A:D2:4C:EB:FF:71:C0:71:D7:8D:22:A9:54:B7:E2`; any release APK should show the same one. APKs built before that date used a temporary key, so people on those must uninstall once.
 **The keystore file (`cfmobile-release.jks`) lives only with the owner. Never commit it or its password** (`.gitignore` excludes `*.jks`). If it is lost, existing Android users must uninstall once and a new key must be created.
 
 ### Access limits seen in Claude Code sessions (so you don't waste time)
