@@ -3,7 +3,7 @@ name: Build apps (iPhone IPA + Android APK)
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'LICENSE']
+    paths-ignore: ['**.md', 'LICENSE', 'site/**', 'docs/**', 'tools/**']
   workflow_dispatch:
 
 permissions:

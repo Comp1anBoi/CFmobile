@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="docs/icon.png" width="112" alt="CF Mobile icon">
+<img src="docs/icon.png" width="112" alt="CF Mobile — Codeforces app for Android and iPhone">
 
 # CF Mobile
 
-**Solve Codeforces problems entirely on your phone — iPhone or Android.**
-Read the statement, write C++ in a real editor, test it, and submit — no laptop, no browser tabs, no paid account.
+**A free Codeforces app for Android and iPhone — solve Codeforces problems entirely on your phone.**
+Read the statement, write C++ in a real editor, compile and test it on-device, and submit — no laptop, no browser tabs, no paid account. Built for competitive programming on mobile.
 
 [![Download APK for Android](https://img.shields.io/badge/Android-Download%20CFMobile.apk-3ddc84?style=for-the-badge&logo=android&logoColor=white)](../../releases/latest/download/CFMobile.apk)
 [![Download IPA for iPhone](https://img.shields.io/badge/iPhone-Download%20CFMobile.ipa-0a84ff?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest/download/CFMobile.ipa)
