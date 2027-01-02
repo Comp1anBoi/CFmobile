@@ -65,6 +65,7 @@ page = f"""<!doctype html>
 <meta name="description" content="{e(DESC)}">
 <link rel="canonical" href="{BASE}">
 <meta name="theme-color" content="#0e1116">
+<meta name="google-site-verification" content="7m4-RaU2cMp4yqDJxZVYlA9N05b6ed9bJJll5h-Hnyc" />
 <meta property="og:type" content="website"><meta property="og:site_name" content="CF Mobile">
 <meta property="og:title" content="{e(TITLE)}"><meta property="og:description" content="{e(DESC)}">
 <meta property="og:url" content="{BASE}"><meta property="og:image" content="{BASE}assets/og-image.png">
