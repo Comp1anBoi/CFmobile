@@ -174,7 +174,7 @@ iPhone locally (Mac with Xcode): `cd Web && npm install && node build.mjs && cp 
 - Runtime overflow/bounds checks are small custom handlers (`Web/src/ubhandlers.js`) since the WASI sysroot has no sanitizer runtime.
 - `Web/src/diagnostics.js` turns compiler output into the short messages.
 
-Contributions are welcome — especially fixes for Codeforces page changes, new themes, and support for other judges.
+Contributions are welcome — especially fixes for Codeforces page changes, new themes, and support for other judges. Maintainers and contributors: read [`CONTEXT.md`](CONTEXT.md) first (architecture, decisions, lessons, open items).
 
 ## Support the project
 
