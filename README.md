@@ -186,6 +186,10 @@ CF Mobile is free and open source. If it helps you:
 
 ---
 
+## Licence
+
+CF Mobile is released under the [MIT licence](LICENSE). The bundled open-source parts keep their own licences (see Credits).
+
 ## Credits
 
 LLVM/Clang (Apache-2.0 with LLVM exception) via YoWASP · [CodeMirror](https://codemirror.net) (MIT) · [KaTeX](https://katex.org) (MIT) · [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) (MIT/Apache-2.0).

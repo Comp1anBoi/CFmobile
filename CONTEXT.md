@@ -40,7 +40,7 @@ Without them it falls back to a temporary debug key (fine to try, cannot be upda
 - Stats must match the **CF Analytics Chrome extension** (rated problems only; unsolved = rated, attempted, never OK).
 - Streak = at least one Accepted submission per day (phone's time zone).
 - Prefers being asked questions as **multiple-choice prompts**.
-- Skipped on purpose: **stress tester**, **auto-saving accepted solutions to GitHub** (discussed; low value vs. token risk). Offered but not chosen: licence file, real screenshots in README, Buy-Me-a-Coffee/Ko-fi/Sponsors links (need the owner's usernames; buttons stay hidden until `Support*.swift`/`FUNDING.yml` are filled in).
+- Licence: **MIT** (added 2027-01-02, copyright line names the GitHub account `Comp1anBoi`; edit `LICENSE` if a different name is wanted). Skipped on purpose: **stress tester**, **auto-saving accepted solutions to GitHub** (discussed; low value vs. token risk). Offered but not chosen: real screenshots in README, Buy-Me-a-Coffee/Ko-fi/Sponsors links (need the owner's usernames; buttons stay hidden until `Support*.swift`/`FUNDING.yml` are filled in).
 - The real Codeforces handle/email of the owner must **not** be put in the repo; screenshots use the demo handle `john_pork`.
 
 ## 4. Architecture
@@ -114,6 +114,6 @@ Measured on 871 real contest C++ files (`docs/research/`): by taps saved on the 
 ## 9. Open items / ideas
 - **Verify on real devices** (never run on an Android phone/emulator; iPhone features built against Codeforces' live site that the sandbox couldn't reach): import on a real problem page, failed-test details, registration badge, avatar loading, standings/friends/virtual, live-contest mode, hold-popup feel and the keyboard-stays-open fix, Android first-compile memory (75 MB wasm) and notification permission.
 - Android parity: problemset browser, standings/friends/virtual, live-contest mode.
-- Owner's choices still open: licence (MIT suggested), real screenshots (demo handle), support links (Buy Me a Coffee / Ko-fi / GitHub Sponsors usernames → `CFPhone/SupportConfig.swift`, `.github/FUNDING.yml`, `Web/src/shell/settings.js`).
+- Owner's choices still open: real screenshots (demo handle), support links (Buy Me a Coffee / Ko-fi / GitHub Sponsors usernames → `CFPhone/SupportConfig.swift`, `.github/FUNDING.yml`, `Web/src/shell/settings.js`).
 - Ideas discussed, not built: first-run guide, iPad/landscape split view, editor search & replace + coding fonts, stress tester, Files/iCloud backup of solutions, widgets (free-signing limits), other judges (AtCoder next), rating predictor.
 - The old duplicate checkout `cf_phone/` in the Claude container is stale; `cfmobile/` is the current clone.
